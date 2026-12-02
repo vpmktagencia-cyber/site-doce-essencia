@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doce Essência · Confeitaria autoral em Gravataí</title>
+<meta name="description" content="Confeitaria autoral em Gravataí, RS. Doces brasileiros com técnica de cozinha profissional: bolos de festa, brigadeiros e doces finos por encomenda.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Doce Essência · Confeitaria autoral em Gravataí">
+<meta property="og:description" content="Doces brasileiros com técnica de cozinha profissional, por encomenda.">
+<meta name="theme-color" content="#8E1B22">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" href="img/h-hero.jpg" as="image">
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Pinyon;src:url(fonts/PinyonScript-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Manrope;font-weight:400;src:url(fonts/Manrope-400.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Manrope;font-weight:500;src:url(fonts/Manrope-500.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Manrope;font-weight:600;src:url(fonts/Manrope-600.ttf) format("truetype");font-display:swap}
+:root{
+ --verm:#8E1B22;--vinho:#5C1A22;--off:#F5EFE6;--creme:#FBF7F1;--off2:#EDE4D7;--azul:#1F3247;--ceu:#C9D6E3;--ink:#141414;--muted:#5A524E;
+ --gut:clamp(20px,5vw,90px);--r:18px;--ease:cubic-bezier(.2,.7,.2,1);
+ --listras:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='10'%3E%3Crect width='46' height='10' fill='%238E1B22'/%3E%3Crect x='46' width='46' height='10' fill='%23F5EFE6'/%3E%3C/svg%3E");
+ --onda-off:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Ccircle cx='18' cy='0' r='18' fill='%23F5EFE6'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--creme);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ceu);outline-offset:3px}
+::selection{background:var(--verm);color:var(--off)}
+p{max-width:48ch}
+
+.T{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;color:var(--verm);margin-bottom:.55em;letter-spacing:.01em}
+.T i{font-family:Pinyon,cursive;font-style:normal;text-transform:none;font-size:1.3em;line-height:0;color:var(--vinho);position:relative;top:.05em;letter-spacing:0}
+.claro .T{color:var(--off)}
+.claro .T i{color:var(--off)}
+.h2{font-size:clamp(36px,3.8vw,60px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:999px;background:var(--verm);color:var(--off);font:600 15px/1 Manrope,sans-serif;letter-spacing:.02em;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),background-color .25s,color .25s}
+.btn:hover{background:var(--vinho);transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn.inv{background:var(--off);color:var(--verm)}
+.btn.inv:hover{background:#fff}
+.pill{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid currentColor;border-radius:999px;padding:5px 18px;font:600 14px/1.2 Manrope,sans-serif;text-decoration:none;transition:background-color .25s,color .25s}
+
+/* topo */
+.topo{background:var(--verm);color:var(--off);overflow:hidden}
+.bar{display:flex;align-items:center;gap:14px;padding:18px var(--gut);background:var(--ceu);color:var(--verm)}
+.bar .marca{width:118px;height:52px;background:url(img/logotipo-vermelho.png) left center/contain no-repeat;flex:none;margin-right:auto}
+.bar .pill:hover{background:var(--verm);color:var(--off)}
+.topo .cab{text-align:center;padding:clamp(30px,4vw,60px) var(--gut) 0}
+.topo .logo{width:min(460px,72vw);aspect-ratio:900/394;background:url(img/logo-offwhite.png) center/contain no-repeat;margin:0 auto 26px}
+.topo .cab p{margin:0 auto 30px;max-width:52ch;color:var(--off);font-size:clamp(16px,1.25vw,19px)}
+.topo .tira{margin-top:clamp(24px,3vw,56px);aspect-ratio:2/1;max-height:62svh;width:100%;background:url(img/h-hero.jpg) center bottom/cover no-repeat;position:relative;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
+.topo .tira::before{content:"";position:absolute;inset:0 0 auto;height:40%;background:var(--verm);opacity:0}
+
+/* processo: foto com desenho */
+.proc{overflow-x:clip;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,6vw,110px);align-items:center;padding:clamp(100px,10vw,160px) var(--gut)}
+.proc .foto{position:relative}
+.proc .foto .ph{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r)}
+.proc .tr{position:absolute;width:clamp(90px,10vw,150px);transition:transform .6s var(--ease)}
+.proc .tr.a{left:-4%;top:-10%;transform:rotate(-14deg)}
+.proc .tr.b{right:-5%;bottom:-12%;transform:rotate(12deg)}
+.proc .foto:hover .tr.a{transform:rotate(-4deg) scale(1.05)}
+.proc .foto:hover .tr.b{transform:rotate(2deg) scale(1.05)}
+.proc p{margin-bottom:16px;color:var(--muted)}
+
+/* mais pedidos */
+.pedidos{padding:0 var(--gut) clamp(100px,10vw,160px)}
+.pedidos h2{margin-bottom:46px}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,30px)}
+.card{text-align:center;text-decoration:none;color:var(--ink)}
+.card .f{border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:var(--off2)}
+.card .f img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.card:hover .f img{transform:scale(1.06)}
+.card .pill{margin:20px 0 12px;color:var(--verm)}
+.card:hover .pill{background:var(--verm);color:var(--off)}
+.card p{font-size:15px;color:var(--muted);margin:0 auto;max-width:28ch}
+.card b{display:block;margin-top:8px;font-weight:600;font-size:15px}
+
+/* mágica: bloco vermelho com duas fotos */
+.magica{background:var(--verm);padding:clamp(90px,9vw,140px) var(--gut)}
+.magica h2{text-align:center;margin-bottom:50px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.duas figure{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.duas img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.duas figure:hover img{transform:scale(1.05)}
+.duas figcaption{position:absolute;left:18px;bottom:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:var(--off)}
+.duas figcaption b{font:400 30px/1 Anton,sans-serif;text-transform:uppercase}
+.duas figcaption span{font-size:15px;max-width:30ch;text-align:right;background:var(--vinho);padding:8px 14px;border-radius:12px}
+
+/* ficha */
+.ficha{display:grid;grid-template-columns:5fr 1fr 5fr;gap:var(--gut);align-items:start;padding:clamp(100px,10vw,160px) var(--gut);background:var(--off)}
+.ficha p{color:var(--muted)}
+.ficha form{margin-top:32px;display:grid;gap:16px;max-width:420px}
+.ficha label{display:grid;gap:8px;font-weight:600;font-size:15px}
+.ficha input,.ficha select{font:500 17px Manrope,sans-serif;padding:14px 16px;border:0;border-radius:12px;background:#fff;color:var(--ink);min-height:54px;width:100%}
+.slip{grid-column:3;background:#fff;padding:40px 38px 64px;max-width:480px;width:100%;justify-self:center;font-variant-numeric:tabular-nums;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),96% 100%,92% calc(100% - 14px),88% 100%,84% calc(100% - 14px),80% 100%,76% calc(100% - 14px),72% 100%,68% calc(100% - 14px),64% 100%,60% calc(100% - 14px),56% 100%,52% calc(100% - 14px),48% 100%,44% calc(100% - 14px),40% 100%,36% calc(100% - 14px),32% 100%,28% calc(100% - 14px),24% 100%,20% calc(100% - 14px),16% 100%,12% calc(100% - 14px),8% 100%,4% calc(100% - 14px),0 100%)}
+.slip .logo{width:150px;aspect-ratio:900/399;background:url(img/logotipo-vermelho.png) left/contain no-repeat;margin-bottom:8px}
+.slip .para{font-size:15px;color:var(--muted)}
+.slip h4{font:600 16px/1.3 Manrope,sans-serif;margin-top:28px;color:var(--verm)}
+.slip .r{display:flex;align-items:baseline;gap:10px;font-size:16px;padding:7px 0}
+.slip .r .d{flex:1;height:4px;background-image:radial-gradient(circle,var(--muted) 1.4px,transparent 1.6px);background-size:9px 4px;background-repeat:repeat-x;opacity:.55;transform:translateY(-3px)}
+.slip .r b{font-weight:600;white-space:nowrap}
+.slip .fim{margin:30px -38px 0;background:var(--verm);color:var(--off);min-height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 38px;font-weight:600;font-size:16px}
+.slip .aviso{font-size:15px;color:var(--verm);margin-top:16px;min-height:1.5em}
+.slip .btn{margin-top:20px;width:100%}
+
+/* carta da Grasi: painel sobre listras (ref. Malva) */
+.carta{background:var(--listras);background-size:92px 10px;padding:clamp(80px,9vw,130px) var(--gut);display:flex}
+.carta .painel{background:var(--off);max-width:560px;padding:clamp(34px,4vw,60px);border-radius:4px;position:relative}
+.carta .painel::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:var(--onda-off) repeat-x;background-size:36px 18px}
+.carta p{margin-bottom:18px;color:var(--muted)}
+.carta .assina{font-family:Pinyon,cursive;font-size:46px;line-height:1;color:var(--verm)}
+
+/* dúvidas */
+.duvidas{display:grid;grid-template-columns:3fr 9fr;gap:var(--gut);padding:clamp(100px,10vw,150px) var(--gut)}
+.duvidas .cols{columns:2;column-gap:56px}
+.duvidas .cols p{break-inside:avoid;margin-bottom:22px;max-width:44ch;color:var(--muted)}
+.duvidas .cols b{font-weight:600;color:var(--verm)}
+
+/* chamada final dividida */
+.chamada{display:grid;grid-template-columns:1fr 1fr;background:var(--off);position:relative;min-height:80svh}
+.chamada .txt{padding:clamp(70px,8vw,120px) var(--gut);display:flex;flex-direction:column;justify-content:center}
+.chamada .txt p{margin-bottom:28px;color:var(--muted)}
+.chamada .foto{background:url(img/x-caixa.jpg) center/cover no-repeat;min-height:420px}
+.chamada .selo{position:absolute;left:50%;bottom:12%;width:150px;height:150px;transform:translateX(-50%);animation:gira 40s linear infinite}
+@keyframes gira{to{transform:translateX(-50%) rotate(360deg)}}
+
+/* rodapé vinho (ref. Malva) */
+.rodape{background:var(--vinho);color:var(--off);padding:clamp(70px,7vw,110px) var(--gut) 30px;text-align:center}
+.rodape .sim{width:46px;aspect-ratio:353/346;background:url(img/simbolo-offwhite.png) center/contain no-repeat;margin:0 auto 14px}
+.rodape .lg{width:min(300px,60vw);aspect-ratio:900/394;background:url(img/logo-offwhite.png) center/contain no-repeat;margin:0 auto 56px}
+.rodape .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:980px;margin:0 auto;font-size:15px}
+.rodape .cols h3{font:400 18px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;color:var(--ceu)}
+.rodape .cols a{text-decoration:none}
+.rodape .cols a:hover{text-decoration:underline}
+.rodape .cred{margin:56px auto 0;font-size:13px;color:var(--ceu);max-width:75ch}
+
+.sobe{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.sobe.vis{opacity:1;transform:none}
+.no-js .sobe{opacity:1;transform:none}
+
+@media (max-width:900px){
+ .bar .pill.n{display:none}
+ .topo .tira{aspect-ratio:4/3;background-size:auto 100%;background-position:center bottom}
+ .proc{grid-template-columns:1fr}
+ .proc .tr.b{display:none}
+ .grade{grid-template-columns:1fr 1fr}
+ .duas{grid-template-columns:1fr}
+ .duas figcaption{flex-direction:column;align-items:flex-start}
+ .duas figcaption span{text-align:left}
+ .ficha{grid-template-columns:1fr}
+ .slip{grid-column:1;padding:32px 24px 56px}
+ .slip .fim{margin:26px -24px 0;padding:0 24px}
+ .carta{padding:70px 16px}
+ .duvidas{grid-template-columns:1fr}
+ .duvidas .cols{columns:1}
+ .chamada{grid-template-columns:1fr}
+ .chamada .foto{min-height:70svh}
+ .chamada .selo{left:auto;right:20px;bottom:auto;top:calc(100% - 70svh - 60px);width:110px;height:110px;transform:none;animation:none}
+ .rodape .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+ .sobe{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="no-js">
+
+<header class="topo" id="inicio">
+ <div class="bar">
+  <a class="marca" href="#inicio" aria-label="Doce Essência, início"></a>
+  <a class="pill n" href="#pedidos">Doces</a>
+  <a class="pill n" href="#como-nasce">Como nasce</a>
+  <a class="pill n" href="#grasi">A Grasi</a>
+  <a class="pill js-wa" href="https://wa.me/?text=Oi%2C%20Grasi!%20Quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Encomendar</a>
+ </div>
+ <div class="cab">
+  <h1 class="logo sobe" aria-label="Doce Essência"></h1>
+  <p class="sobe">Confeitaria autoral em Gravataí. Doces brasileiros com técnica de cozinha francesa, feitos por encomenda para a sua data.</p>
+  <a class="btn inv js-wa sobe" href="https://wa.me/?text=Oi%2C%20Grasi!%20Quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
+ </div>
+ <div class="tira" role="img" aria-label="Três brigadeiros com granulado sobre fundo vermelho"></div>
+</header>
+
+<main>
+<section class="proc" aria-labelledby="t-proc">
+ <div class="foto sobe">
+  <img class="ph" src="img/g-hero.jpg" alt="Brigadeiros empilhados, um cortado ao meio" width="2400" height="1350" loading="lazy" style="object-position:70% center">
+  <img class="tr a" src="img/simbolo-vermelho.png" alt="" aria-hidden="true">
+  <svg class="tr b" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c1" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="100" fill="#8E1B22"/><text font-family="Manrope" font-weight="600" font-size="15" letter-spacing="4.6" fill="#F5EFE6"><textPath href="#c1" textLength="458" lengthAdjust="spacing">CONFEITARIA AUTORAL · GRAVATAÍ · RS · </textPath></text><image href="img/simbolo-offwhite.png" x="64" y="64" width="72" height="72"/></svg>
+ </div>
+ <div>
+  <h2 class="T h2 sobe" id="t-proc">O segredo está<br>no <i>processo.</i></h2>
+  <p class="sobe">Na cozinha do Le Rive Gauche, na França, a Grasi aprendeu que se algo sai errado, se faz de novo. É essa regra que vai em cada doce.</p>
+  <p class="sobe">Recheio preparado dois dias antes, massa na manhã anterior, uma noite de descanso e decoração fresca no dia. Ingredientes de verdade: se diz que é Nutella, é Nutella.</p>
+ </div>
+</section>
+
+<section class="pedidos" id="pedidos" aria-labelledby="t-ped">
+ <h2 class="T h2 sobe" id="t-ped">Os mais <i>pedidos.</i></h2>
+ <div class="grade">
+  <a class="card sobe js-wa" href="https://wa.me/?text=Oi%2C%20Grasi!%20Quero%20encomendar%20um%20bolo%20de%20festa." target="_blank" rel="noopener"><div class="f"><img src="img/p-bolo.jpg" alt="Bolo de festa com chantilly e morangos" width="1100" height="1100" loading="lazy"></div><span class="pill">Bolos de festa</span><p>Chantilly ou acetato inclusos, decoração fresca no dia.</p><b>a partir de R$ 90</b></a>
+  <a class="card sobe js-wa" href="https://wa.me/?text=Oi%2C%20Grasi!%20Quero%20encomendar%20brigadeiros." target="_blank" rel="noopener"><div class="f"><img src="img/p-brig.jpg" alt="Brigadeiros com granulado, um cortado ao meio" width="1100" height="1100" loading="lazy"></div><span class="pill">Brigadeiros</span><p>Chocolate e granulado de padrão constante, ponto firme.</p><b>cento a partir de R$ 225</b></a>
+  <a class="card sobe js-wa" href="https://wa.me/?text=Oi%2C%20Grasi!%20Quero%20saber%20do%20brigadeiro%20br%C3%BBl%C3%A9e." target="_blank" rel="noopener"><div class="f"><img src="img/p-brulee.jpg" alt="Brigadeiros brûlée com açúcar maçaricado" width="1100" height="1100" loading="lazy"></div><span class="pill">Brigadeiro brûlée</span><p>Creme de baunilha e açúcar maçaricado na hora.</p><b>assinatura da casa</b></a>
+  <a class="card sobe js-wa" href="https://wa.me/?text=Oi%2C%20Grasi!%20Quero%20saber%20do%20bolo%20de%20caf%C3%A9." target="_blank" rel="noopener"><div class="f"><img src="img/p-cafe.jpg" alt="Fatia de bolo de café com praliné" width="1100" height="1100" loading="lazy"></div><span class="pill">Bolo de café</span><p>Massa de cacau, brigadeiro de café e praliné crocante.</p><b>assinatura da casa</b></a>
+ </div>
+</section>
+
+<section class="magica claro" aria-labelledby="t-mag">
+ <h2 class="T h2 sobe" id="t-mag">A <i>mágica</i> por trás do doce</h2>
+ <div class="duas">
+  <figure class="sobe"><img src="img/x-maos.jpg" alt="Mãos enrolando brigadeiro no granulado" width="1600" height="1200" loading="lazy"><figcaption><b>Enrolado à mão</b><span>Como na casa dos avós, onde tudo começou.</span></figcaption></figure>
+  <figure class="sobe"><img src="img/x-macarico.jpg" alt="Maçarico caramelizando o açúcar do brigadeiro brûlée" width="1600" height="1200" loading="lazy"><figcaption><b>Maçaricado na hora</b><span>O brûlée francês virou brigadeiro.</span></figcaption></figure>
+ </div>
+</section>
+
+<section class="ficha" id="como-nasce" aria-labelledby="t-ficha">
+ <div>
+  <h2 class="T h2 sobe" id="t-ficha">Um bolo leva<br>três <i>dias.</i></h2>
+  <p class="sobe">Escolha a data da sua festa e veja quando cada etapa acontece na cozinha da Grasi. O pedido vai pronto para o WhatsApp.</p>
+  <form class="sobe" onsubmit="return false">
+   <label>Data da festa<input type="date" id="data"></label>
+   <label>Ocasião<select id="ocasiao"><option>Aniversário</option><option>Aniversário infantil</option><option>Casamento ou noivado</option><option>Empresa ou evento</option><option>Outra data especial</option></select></label>
+   <label>Quantas pessoas<input type="number" id="pessoas" min="1" max="500" inputmode="numeric" placeholder="Por exemplo, 30"></label>
+  </form>
+ </div>
+ <div class="slip sobe" aria-live="polite">
+  <div class="logo" role="img" aria-label="Doce Essência"></div>
+  <div class="para" id="s-para">Ficha de produção do seu bolo</div>
+  <h4 id="s-h1">Dois dias antes</h4>
+  <div class="r"><span>Recheios preparados</span><span class="d"></span><b>manhã</b></div>
+  <h4 id="s-h2">Na véspera</h4>
+  <div class="r"><span>Massas assadas</span><span class="d"></span><b>manhã</b></div>
+  <div class="r"><span>Montagem e calda</span><span class="d"></span><b>tarde</b></div>
+  <div class="r"><span>Descanso na geladeira</span><span class="d"></span><b>a noite toda</b></div>
+  <h4 id="s-h3">No dia</h4>
+  <div class="r"><span>Decoração fresca</span><span class="d"></span><b>manhã</b></div>
+  <div class="r"><span>Entrega ou retirada</span><span class="d"></span><b id="s-ent">horário marcado</b></div>
+  <div class="fim"><span>Seu bolo</span><span id="s-fim">feito para a sua data</span></div>
+  <div class="aviso" id="s-aviso"></div>
+  <a class="btn" id="s-wa" href="https://wa.me/?text=Oi%2C%20Grasi!%20Quero%20encomendar%20um%20bolo." target="_blank" rel="noopener">Mandar o pedido no WhatsApp</a>
+ </div>
+</section>
+
+<section class="carta" id="grasi" aria-label="Carta da Grasi">
+ <div class="painel sobe">
+  <h2 class="T h2">Prazer, <i>Grasi.</i></h2>
+  <p>Aprendi a gostar de cozinha na casa do meu avô, que era cozinheiro, enrolando brigadeiros com a minha irmã. Em 2020, com 15 anos, entreguei a primeira encomenda.</p>
+  <p>Depois vieram a faculdade de Gastronomia e a confeitaria do Le Rive Gauche, em Joigny, na França. Voltei com uma regra: se algo sai errado, se faz de novo.</p>
+  <p>A Doce Essência é o doce brasileiro que eu amo desde criança, com a técnica de uma cozinha profissional.</p>
+  <div class="assina">Grasi</div>
+ </div>
+</section>
+
+<section class="duvidas" id="duvidas" aria-labelledby="t-duv">
+ <h2 class="T h2 sobe" id="t-duv">Antes de <i>pedir.</i></h2>
+ <div class="cols">
+  <p><b>Com quanta antecedência eu encomendo?</b> Pedidos menores, com no mínimo três dias. Festas e produções maiores costumam ser combinadas com até um mês.</p>
+  <p><b>Como confirmo a data?</b> Escolhidos o sabor e o tamanho, um sinal de 50% confirma a data e o horário. Antes da entrega, chega um lembrete.</p>
+  <p><b>Vocês entregam?</b> Sim, de carro, em Gravataí, Cachoeirinha e região, com taxa calculada pela distância.</p>
+  <p><b>Posso retirar?</b> Pode, com horário marcado, de segunda a sábado das 10h às 17h30. Aos domingos, retiradas até o meio-dia.</p>
+  <p><b>A decoração está incluída?</b> Decorações simples com chantilly ou acetato já estão no valor do bolo.</p>
+  <p><b>Fazem bolo de pasta americana?</b> Não. Trabalhamos com decorações delicadas e não fazemos bolos com muitos desenhos ou personalização muito alta.</p>
+  <p><b>O que preciso dizer no primeiro contato?</b> A ocasião, quantas pessoas e a data. Com isso a Grasi indica o tamanho e os sabores que combinam com a festa.</p>
+  <p><b>Atendem empresas e eventos?</b> Sim, com doces finos e brigadeiros para casamentos, formaturas e confraternizações.</p>
+ </div>
+</section>
+
+<section class="chamada" aria-labelledby="t-cham">
+ <div class="txt">
+  <h2 class="T h2 sobe" id="t-cham">Pronta para<br><i>encomendar?</i></h2>
+  <p class="sobe">Conte a ocasião, quantas pessoas e a data. A Grasi ajuda a escolher o tamanho e os sabores.</p>
+  <div class="sobe"><a class="btn js-wa" href="https://wa.me/?text=Oi%2C%20Grasi!%20Quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Encomendar pelo WhatsApp</a></div>
+ </div>
+ <div class="foto" role="img" aria-label="Caixa de presente com brigadeiros"></div>
+ <svg class="selo" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c2" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="100" fill="#8E1B22"/><text font-family="Manrope" font-weight="600" font-size="15" letter-spacing="4.6" fill="#F5EFE6"><textPath href="#c2" textLength="458" lengthAdjust="spacing">FEITO PARA A SUA DATA · DOCE ESSÊNCIA · </textPath></text><image href="img/simbolo-offwhite.png" x="64" y="64" width="72" height="72"/></svg>
+</section>
+</main>
+
+<footer class="rodape">
+ <div class="sim" aria-hidden="true"></div>
+ <div class="lg" role="img" aria-label="Doce Essência"></div>
+ <div class="cols">
+  <div><h3>Contato</h3><a class="js-wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><br><a href="https://instagram.com/confeitaria_doce_essencia" target="_blank" rel="noopener">@confeitaria_doce_essencia</a></div>
+  <div><h3>Horários</h3>Segunda a sábado, 10h às 17h30<br>Domingo, retiradas até 12h</div>
+  <div><h3>Entregas</h3>Gravataí, Cachoeirinha e região<br>Retirada com horário marcado</div>
+ </div>
+ <p class="cred">© 2026 Doce Essência · Imagens provisórias geradas para aprovação do layout, a substituir pelas fotos da gravação.</p>
+</footer>
+
+<script>
+document.body.classList.remove('no-js');
+const WHATS = ''; // número da Grasi com DDI e DDD, só dígitos, ex.: 5551999999999
+const wa = t => `https://wa.me/${WHATS}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll('.js-wa').forEach(a => { const u = new URL(a.href); a.href = wa(u.searchParams.get('text') || 'Oi, Grasi! Quero fazer uma encomenda.'); });
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const sec = e.target.closest('section,header,footer') || e.target;
+  sec.querySelectorAll('.sobe:not(.vis)').forEach((el, i) => { el.style.transitionDelay = (i * 80) + 'ms'; el.classList.add('vis'); });
+  io.unobserve(e.target);
+}), { threshold: .15 });
+document.querySelectorAll('.sobe').forEach(el => io.observe(el));
+
+const $ = id => document.getElementById(id);
+const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const fmt = d => `${DIAS[d.getDay()]}, ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+const menos = (d, n) => { const x = new Date(d); x.setDate(x.getDate() - n); return x; };
+const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+$('data').min = menos(hoje, -3).toISOString().slice(0, 10);
+function atualiza() {
+  const v = $('data').value, oc = $('ocasiao').value, p = $('pessoas').value;
+  let msg = `Oi, Grasi! Quero encomendar um bolo.\nOcasião: ${oc}`;
+  if (p) msg += `\nPessoas: ${p}`;
+  if (!v) { $('s-wa').href = wa(msg); return; }
+  const d = new Date(v + 'T12:00:00');
+  $('s-para').textContent = `${oc}${p ? ', ' + p + ' pessoas' : ''}`;
+  $('s-h1').textContent = fmt(menos(d, 2)); $('s-h2').textContent = fmt(menos(d, 1)); $('s-h3').textContent = fmt(d);
+  $('s-fim').textContent = fmt(d);
+  $('s-ent').textContent = d.getDay() === 0 ? 'retirada até 12h' : 'horário marcado';
+  $('s-aviso').textContent = Math.round((d - hoje) / 864e5) < 3 ? 'Essa data fica a menos de três dias. Fale com a Grasi para ver se ainda é possível.' : '';
+  msg += `\nData da festa: ${fmt(d)}`;
+  $('s-wa').href = wa(msg);
+}
+['data', 'ocasiao', 'pessoas'].forEach(id => $(id).addEventListener('input', atualiza));
+atualiza();
+</script>
+</body>
+</html>
